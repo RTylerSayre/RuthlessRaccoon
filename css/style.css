@@ -1,0 +1,314 @@
+/* ===== Ruthless Raccoon – brand colors ===== */
+:root {
+  --sacramento: #162114;  /* darkest green: text, footer */
+  --pine:       #294122;  /* green: buttons, body copy */
+  --gold:       #BF9550;  /* accents on dark backgrounds */
+  --orange:     #E25439;  /* accent bar, eBay button */
+  --cream:      #E8E2DB;  /* section backgrounds */
+  --paper:      #F4F0EA;  /* page background */
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--sacramento);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--pine); }
+a:hover { color: var(--sacramento); }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 17px;
+  padding: 16px 28px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  transition: transform .15s ease, background-color .15s ease, color .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-sm { padding: 10px 18px; font-size: 16px; }
+
+.btn-primary { background: var(--pine); color: var(--paper); }
+.btn-primary:hover { background: var(--sacramento); color: var(--paper); }
+
+.btn-outline { border-color: var(--pine); color: var(--pine); }
+.btn-outline:hover { background: var(--pine); color: var(--paper); }
+
+.btn-orange { background: var(--orange); color: #fff; font-weight: 700; font-size: 19px; }
+.btn-orange:hover { background: #c9442b; color: #fff; }
+
+.btn-gold-outline { border-color: var(--gold); color: var(--paper); font-size: 19px; }
+.btn-gold-outline:hover { background: var(--gold); color: var(--sacramento); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* ===== Header ===== */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--sacramento);
+}
+.brand img { height: 44px; width: auto; }
+.brand span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+  font-weight: 500;
+}
+.nav a { text-decoration: none; }
+.nav a.btn { color: var(--paper); }
+
+/* ===== Hero ===== */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 64px;
+  padding-top: 56px;
+  padding-bottom: 96px;
+}
+.hero-text {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag {
+  background: var(--cream);
+  color: var(--pine);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+.hero h1 { font-size: clamp(52px, 8vw, 84px); line-height: 0.95; }
+.accent-bar { width: 96px; height: 6px; background: var(--orange); border-radius: 3px; }
+.lead { margin: 0; font-size: 20px; line-height: 1.6; color: var(--pine); max-width: 520px; }
+
+/* Trading card motif */
+.hero-card-wrap { flex: 0 1 380px; display: flex; justify-content: center; margin: 0 auto; }
+.trading-card {
+  width: 360px;
+  max-width: 100%;
+  aspect-ratio: 5 / 7;
+  background: var(--sacramento);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 24px 48px rgba(22, 33, 20, 0.25);
+  transform: rotate(2deg);
+  transition: transform .3s ease;
+}
+.trading-card:hover { transform: rotate(0deg) scale(1.02); }
+.trading-card-inner {
+  height: 100%;
+  border: 3px solid var(--gold);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 18px;
+}
+.card-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+}
+.card-bottom {
+  width: 100%;
+  border-top: 2px solid var(--gold);
+  padding-top: 14px;
+  text-align: center;
+}
+.card-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.card-sub {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-top: 4px;
+}
+
+/* ===== About ===== */
+.about { background: var(--cream); }
+.about-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 64px;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+.about-photo {
+  flex: 1 1 400px;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(22, 33, 20, 0.18);
+}
+.about-text {
+  flex: 1 1 480px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.about-text h2 { font-size: clamp(40px, 5vw, 56px); }
+.about-text p { margin: 0; font-size: 18px; line-height: 1.7; color: var(--pine); }
+
+/* ===== Featured pulls ===== */
+.pulls { padding-top: 96px; padding-bottom: 96px; }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 40px;
+}
+.section-head > div { display: flex; flex-direction: column; gap: 12px; }
+.section-head h2 { font-size: clamp(40px, 5vw, 56px); }
+.text-link { font-weight: 600; font-size: 17px; }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+}
+.pull img {
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  object-fit: cover;
+  background: var(--cream);
+  border-radius: 10px;
+}
+.pull h3 {
+  font-family: var(--font-body);
+  text-transform: none;
+  font-weight: 600;
+  font-size: 17px;
+  margin-top: 12px;
+}
+.pull p { margin: 6px 0 0; font-size: 15px; color: var(--pine); }
+
+/* ===== Call to action ===== */
+.cta-wrap { padding-top: 96px; padding-bottom: 96px; }
+.cta {
+  background: var(--pine);
+  border-radius: 16px;
+  padding: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.cta-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 10px; }
+.cta h2 { font-size: clamp(36px, 4.5vw, 48px); color: var(--paper); }
+.cta p { margin: 0; font-size: 18px; color: var(--cream); }
+
+/* ===== Footer ===== */
+.site-footer { background: var(--sacramento); color: var(--cream); }
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.brand-light { color: var(--cream); }
+.brand-light img { height: 36px; }
+.brand-light span { font-size: 20px; font-weight: 700; letter-spacing: 0.06em; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; }
+.footer-links a { color: var(--gold); text-decoration: none; }
+.footer-links a:hover { color: var(--paper); }
+
+/* ===== Phones ===== */
+@media (max-width: 640px) {
+  .container { padding-left: 20px; padding-right: 20px; }
+  .nav { gap: 18px; }
+  .hero { padding-top: 24px; padding-bottom: 64px; gap: 48px; }
+  .hero-text, .about-photo, .about-text, .cta-text { flex-basis: 100%; }
+  .about-inner { padding-top: 64px; padding-bottom: 64px; gap: 40px; }
+  .cta { padding: 32px 24px; }
+  .cta-wrap { padding-top: 64px; padding-bottom: 64px; }
+  .trading-card { width: 300px; }
+}
